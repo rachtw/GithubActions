@@ -1,0 +1,9 @@
+#Two ways to download artifacts from gradle.yml workflow
+
+gh auth login
+gh run list --workflow gradle.yml --repo duckyduckies/INTOTHEDEEP --created '2025-10-01T00:00:00..2025-11-01T00:00:00' --json databaseId,status,createdAt > workflow_data.json
+gh run download 18764999972 --repo duckyduckies/INTOTHEDEEP
+
+#curl -s -H "Authorization: token $TOKEN" "https://api.github.com/repos/duckyduckies/INTOTHEDEEP/actions/runs/18765000757/artifacts"
+curl -s -H "Authorization: token $TOKEN" "https://api.github.com/repos/duckyduckies/INTOTHEDEEP/actions/runs/18765000757/artifacts" | jq '.artifacts.[].archive_download_url'
+curl -L -H "Authorization: token $TOKEN" https://api.github.com/repos/duckyduckies/INTOTHEDEEP/actions/artifacts/4357994117/zip -o 4357994117.zip
